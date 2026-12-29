@@ -35,7 +35,7 @@ count_items(todo_t *todo) {
 		return -1;
 	}
 
-	for (char c = 0; c != EOF; c = fgetc(file)) {
+	for (int c = 0; c != EOF; c = fgetc(file)) {
 		if (c == '\n') num_items++;
 	}
 
@@ -145,7 +145,7 @@ get_id(char *str, int *item_id) {
 void
 todo_remove(todo_t *todo, command_env_t *env, int item_id)
 {
-	char c;
+	int c;
 	size_t offset = 0;
 	size_t remove_start;
 	int line_num = -1;
